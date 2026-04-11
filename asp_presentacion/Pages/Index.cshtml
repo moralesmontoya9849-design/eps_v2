@@ -4,30 +4,25 @@
     ViewData["Title"] = "Sistema de Gestión EPS - Inicio";
 }
 
-<div class="container-fluid mt-4">
-    <!-- Header Principal -->
+<div class="container-fluid mt-4 fade-in">
     <div class="row mb-4">
         <div class="col-12">
-            <div class="card border-0 shadow-lg">
-                <div class="card-header text-white text-center py-4" style="background: linear-gradient(135deg, #7B2CBF 0%, #5A189A 100%);">
+            <div class="card border-0 shadow-lg eps-hero-card">
+                <div class="card-header text-white text-center py-4">
                     <h1 class="mb-0">
                         <i class="bi bi-hospital-fill"></i> Sistema de Gestión EPS
                     </h1>
-                    <p class="mb-0 mt-2">Sistema Integral de Administración de Entidad Promotora de Salud</p>
+                    <p class="mb-0 mt-2 opacity-90">Sistema integral de administración de Entidad Promotora de Salud</p>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Menú Principal con Submenús -->
     <div class="row">
-        <!-- Módulo de Afiliados -->
         <div class="col-md-6 col-lg-4 mb-4">
             <div class="card h-100 shadow-sm hover-card">
-                <div class="card-header text-white" style="background: linear-gradient(135deg, #7B2CBF 0%, #9D4EDD 100%);">
-                    <h5 class="mb-0">
-                        <i class="bi bi-people-fill"></i> Gestión de Afiliados
-                    </h5>
+                <div class="card-header text-white eps-mod-head-a">
+                    <h5 class="mb-0"><i class="bi bi-people-fill"></i> Gestión de Afiliados</h5>
                 </div>
                 <div class="card-body">
                     <p class="card-text">Administración completa de afiliados al sistema EPS</p>
@@ -49,13 +44,10 @@
             </div>
         </div>
 
-        <!-- Módulo de Contratos -->
         <div class="col-md-6 col-lg-4 mb-4">
             <div class="card h-100 shadow-sm hover-card">
-                <div class="card-header text-white" style="background: linear-gradient(135deg, #5A189A 0%, #7B2CBF 100%);">
-                    <h5 class="mb-0">
-                        <i class="bi bi-file-earmark-contract"></i> Gestión de Contratos
-                    </h5>
+                <div class="card-header eps-mod-head-b">
+                    <h5 class="mb-0"><i class="bi bi-file-earmark-contract"></i> Gestión de Contratos</h5>
                 </div>
                 <div class="card-body">
                     <p class="card-text">Administración de contratos de afiliados</p>
@@ -77,13 +69,10 @@
             </div>
         </div>
 
-        <!-- Módulo de Citas Médicas -->
         <div class="col-md-6 col-lg-4 mb-4">
             <div class="card h-100 shadow-sm hover-card">
-                <div class="card-header text-white" style="background: linear-gradient(135deg, #9D4EDD 0%, #C77DFF 100%);">
-                    <h5 class="mb-0">
-                        <i class="bi bi-calendar-event"></i> Citas Médicas
-                    </h5>
+                <div class="card-header text-white eps-mod-head-c">
+                    <h5 class="mb-0"><i class="bi bi-calendar-event"></i> Citas Médicas</h5>
                 </div>
                 <div class="card-body">
                     <p class="card-text">Programación y gestión de citas médicas</p>
@@ -105,13 +94,10 @@
             </div>
         </div>
 
-        <!-- Módulo de Facturación -->
         <div class="col-md-6 col-lg-4 mb-4">
             <div class="card h-100 shadow-sm hover-card">
-                <div class="card-header text-white" style="background: linear-gradient(135deg, #C77DFF 0%, #E0AAFF 100%);">
-                    <h5 class="mb-0">
-                        <i class="bi bi-receipt"></i> Facturación
-                    </h5>
+                <div class="card-header eps-mod-head-d">
+                    <h5 class="mb-0"><i class="bi bi-receipt"></i> Facturación</h5>
                 </div>
                 <div class="card-body">
                     <p class="card-text">Gestión de facturas y pagos</p>
@@ -133,13 +119,10 @@
             </div>
         </div>
 
-        <!-- Módulo de Reportes -->
         <div class="col-md-6 col-lg-4 mb-4">
             <div class="card h-100 shadow-sm hover-card">
-                <div class="card-header text-white" style="background: linear-gradient(135deg, #240046 0%, #5A189A 100%);">
-                    <h5 class="mb-0">
-                        <i class="bi bi-graph-up"></i> Reportes e Indicadores
-                    </h5>
+                <div class="card-header text-white eps-mod-head-e">
+                    <h5 class="mb-0"><i class="bi bi-graph-up"></i> Reportes e Indicadores</h5>
                 </div>
                 <div class="card-body">
                     <p class="card-text">Reportes y análisis del sistema</p>
@@ -161,13 +144,10 @@
             </div>
         </div>
 
-        <!-- Módulo de Administración -->
         <div class="col-md-6 col-lg-4 mb-4">
             <div class="card h-100 shadow-sm hover-card">
-                <div class="card-header text-white" style="background: linear-gradient(135deg, #5A189A 0%, #7B2CBF 100%);">
-                    <h5 class="mb-0">
-                        <i class="bi bi-gear-fill"></i> Administración
-                    </h5>
+                <div class="card-header text-white eps-mod-head-f">
+                    <h5 class="mb-0"><i class="bi bi-gear-fill"></i> Administración</h5>
                 </div>
                 <div class="card-body">
                     <p class="card-text">Configuración y administración del sistema</p>
@@ -178,7 +158,7 @@
                         <a href="#" class="list-group-item list-group-item-action">
                             <i class="bi bi-shield-lock"></i> Roles y Permisos
                         </a>
-                        <a href="#" class="list-group-item list-group-item-action">
+                        <a asp-page="/Backup" class="list-group-item list-group-item-action">
                             <i class="bi bi-database"></i> Backup de Datos
                         </a>
                         <a href="#" class="list-group-item list-group-item-action">
@@ -190,39 +170,36 @@
         </div>
     </div>
 
-    <!-- Panel de Información Rápida -->
     <div class="row mt-4">
         <div class="col-12">
             <div class="card shadow-sm">
-                <div class="card-header text-white" style="background: linear-gradient(135deg, #7B2CBF 0%, #9D4EDD 100%);">
-                    <h5 class="mb-0">
-                        <i class="bi bi-info-circle"></i> Información del Sistema
-                    </h5>
+                <div class="card-header text-white eps-mod-head-a">
+                    <h5 class="mb-0"><i class="bi bi-info-circle"></i> Información del Sistema</h5>
                 </div>
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-3 text-center mb-3">
-                            <div class="p-3 rounded" style="background: #E0AAFF;">
-                                <h3 class="mb-0" style="color: #5A189A;">0</h3>
-                                <small style="color: #5A189A;">Afiliados Activos</small>
+                            <div class="p-3 eps-kpi-sky">
+                                <h3 class="mb-0 fw-bold">0</h3>
+                                <small>Afiliados activos</small>
                             </div>
                         </div>
                         <div class="col-md-3 text-center mb-3">
-                            <div class="p-3 rounded" style="background: #C77DFF;">
-                                <h3 class="mb-0" style="color: white;">0</h3>
-                                <small style="color: white;">Contratos Vigentes</small>
+                            <div class="p-3 eps-kpi-mint">
+                                <h3 class="mb-0 fw-bold">0</h3>
+                                <small>Contratos vigentes</small>
                             </div>
                         </div>
                         <div class="col-md-3 text-center mb-3">
-                            <div class="p-3 rounded" style="background: #9D4EDD;">
-                                <h3 class="mb-0" style="color: white;">0</h3>
-                                <small style="color: white;">Citas del Día</small>
+                            <div class="p-3 eps-kpi-aqua">
+                                <h3 class="mb-0 fw-bold">0</h3>
+                                <small>Citas del día</small>
                             </div>
                         </div>
                         <div class="col-md-3 text-center mb-3">
-                            <div class="p-3 rounded" style="background: #7B2CBF;">
-                                <h3 class="mb-0" style="color: white;">0</h3>
-                                <small style="color: white;">Pendientes</small>
+                            <div class="p-3 eps-kpi-lime">
+                                <h3 class="mb-0 fw-bold">0</h3>
+                                <small>Pendientes</small>
                             </div>
                         </div>
                     </div>
@@ -231,25 +208,3 @@
         </div>
     </div>
 </div>
-
-<style>
-    .hover-card {
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    .hover-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 8px 16px rgba(123, 44, 191, 0.3) !important;
-    }
-    .list-group-item {
-        border: none;
-        padding: 10px 15px;
-    }
-    .list-group-item:hover {
-        background-color: #f8f9fa;
-        color: #7B2CBF;
-    }
-    .list-group-item i {
-        margin-right: 8px;
-        color: #7B2CBF;
-    }
-</style>

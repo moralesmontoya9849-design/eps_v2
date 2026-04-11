@@ -4,12 +4,12 @@
     ViewData["Title"] = "Menú Principal - Sistema EPS";
 }
 
-<div class="container-fluid mt-4">
+<div class="container-fluid mt-4 fade-in">
     <!-- Header Principal -->
     <div class="row mb-4">
         <div class="col-12">
-            <div class="card border-0 shadow-lg">
-                <div class="card-header text-white text-center py-4" style="background: linear-gradient(135deg, #7B2CBF 0%, #5A189A 100%);">
+            <div class="card border-0 shadow-lg eps-hero-card">
+                <div class="card-header text-white text-center py-4">
                     <h1 class="mb-0">
                         <i class="bi bi-menu-button-wide"></i> Menú Principal del Sistema
                     </h1>
@@ -23,7 +23,7 @@
     <div class="row">
         <div class="col-md-8 offset-md-2">
             <div class="card shadow-lg">
-                <div class="card-header text-white" style="background: linear-gradient(135deg, #5A189A 0%, #7B2CBF 100%);">
+                <div class="card-header text-white eps-mod-head-e">
                     <h3 class="mb-0">
                         <i class="bi bi-list-ol"></i> Opciones del Sistema
                     </h3>
@@ -74,7 +74,7 @@
                         <div class="col-md-6">
                             <form method="post" asp-page-handler="EntrarSistema" id="formEntrar" style="display: none;">
                             </form>
-                            <button type="button" class="btn btn-success btn-lg w-100" onclick="confirmarEntrada()" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); border: none;">
+                            <button type="button" class="btn btn-success btn-lg w-100 eps-btn-enter" onclick="confirmarEntrada()">
                                 <i class="bi bi-box-arrow-in-right"></i> ENTRAR AL SISTEMA
                             </button>
                         </div>
@@ -83,7 +83,7 @@
                             </form>
                             <form method="post" asp-page-handler="GuardadoAutomatico" id="formGuardado" style="display: none;">
                             </form>
-                            <button type="button" class="btn btn-danger btn-lg w-100" onclick="confirmarSalida()" style="background: linear-gradient(135deg, #dc3545 0%, #c82333 100%); border: none;">
+                            <button type="button" class="btn btn-danger btn-lg w-100 eps-btn-exit" onclick="confirmarSalida()">
                                 <i class="bi bi-box-arrow-right"></i> SALIR DEL SISTEMA
                             </button>
                         </div>
@@ -95,8 +95,8 @@
                     <div class="row">
                         <!-- Grupo 1: Gestión de Afiliados -->
                         <div class="col-md-6 mb-3">
-                            <div class="card h-100 border-primary">
-                                <div class="card-header bg-primary text-white">
+                            <div class="card h-100 eps-mp-sky shadow-sm border-0">
+                                <div class="card-header text-white">
                                     <h5 class="mb-0">
                                         <i class="bi bi-people-fill"></i> Gestión de Afiliados
                                     </h5>
@@ -134,8 +134,8 @@
 
                         <!-- Grupo 2: Backup y Respaldo -->
                         <div class="col-md-6 mb-3">
-                            <div class="card h-100 border-success">
-                                <div class="card-header bg-success text-white">
+                            <div class="card h-100 eps-mp-mint shadow-sm border-0">
+                                <div class="card-header text-white">
                                     <h5 class="mb-0">
                                         <i class="bi bi-database-check"></i> Backup y Respaldo
                                     </h5>
@@ -173,8 +173,8 @@
 
                         <!-- Grupo 3: Auditoría y Logs -->
                         <div class="col-md-6 mb-3">
-                            <div class="card h-100 border-info">
-                                <div class="card-header bg-info text-white">
+                            <div class="card h-100 eps-mp-aqua shadow-sm border-0">
+                                <div class="card-header text-white">
                                     <h5 class="mb-0">
                                         <i class="bi bi-file-earmark-text"></i> Auditoría y Logs
                                     </h5>
@@ -212,8 +212,8 @@
 
                         <!-- Grupo 4: Configuración -->
                         <div class="col-md-6 mb-3">
-                            <div class="card h-100 border-warning">
-                                <div class="card-header bg-warning text-dark">
+                            <div class="card h-100 eps-mp-sun shadow-sm border-0">
+                                <div class="card-header">
                                     <h5 class="mb-0">
                                         <i class="bi bi-gear-fill"></i> Configuración
                                     </h5>
@@ -251,8 +251,8 @@
                     </div>
 
                     <!-- Panel de Información -->
-                    <div class="card mt-4 border-secondary">
-                        <div class="card-header bg-secondary text-white">
+                    <div class="card mt-4 eps-mp-slate shadow-sm border-0">
+                        <div class="card-header text-white">
                             <h5 class="mb-0">
                                 <i class="bi bi-info-circle"></i> Información del Sistema
                             </h5>
@@ -260,27 +260,27 @@
                         <div class="card-body">
                             <div class="row text-center">
                                 <div class="col-md-3">
-                                    <div class="p-3 rounded" style="background: #E0AAFF;">
-                                        <h4 class="mb-0" style="color: #5A189A;">@Model.TotalAfiliados</h4>
-                                        <small style="color: #5A189A;">Afiliados</small>
+                                    <div class="p-3 eps-kpi-sky">
+                                        <h4 class="mb-0 fw-bold">@Model.TotalAfiliados</h4>
+                                        <small>Afiliados</small>
                                     </div>
                                 </div>
                                 <div class="col-md-3">
-                                    <div class="p-3 rounded" style="background: #C77DFF;">
-                                        <h4 class="mb-0" style="color: white;">@Model.TotalBackups</h4>
-                                        <small style="color: white;">Backups</small>
+                                    <div class="p-3 eps-kpi-mint">
+                                        <h4 class="mb-0 fw-bold">@Model.TotalBackups</h4>
+                                        <small>Backups</small>
                                     </div>
                                 </div>
                                 <div class="col-md-3">
-                                    <div class="p-3 rounded" style="background: #9D4EDD;">
-                                        <h4 class="mb-0" style="color: white;">@Model.TotalLogs</h4>
-                                        <small style="color: white;">Logs Hoy</small>
+                                    <div class="p-3 eps-kpi-aqua">
+                                        <h4 class="mb-0 fw-bold">@Model.TotalLogs</h4>
+                                        <small>Logs hoy</small>
                                     </div>
                                 </div>
                                 <div class="col-md-3">
-                                    <div class="p-3 rounded" style="background: #7B2CBF;">
-                                        <h4 class="mb-0" style="color: white;">@Model.UltimaActualizacion</h4>
-                                        <small style="color: white;">Última Actualización</small>
+                                    <div class="p-3 eps-kpi-lime">
+                                        <h4 class="mb-0 fw-bold">@Model.UltimaActualizacion</h4>
+                                        <small>Última actualización</small>
                                     </div>
                                 </div>
                             </div>
@@ -293,10 +293,10 @@
 </div>
 
 <!-- Modal de Confirmación -->
-<div class="modal fade" id="modalConfirmacion" tabindex="-1" aria-labelledby="modalConfirmacionLabel" aria-hidden="true">
+<div class="modal fade eps-modal" id="modalConfirmacion" tabindex="-1" aria-labelledby="modalConfirmacionLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content" style="border: 3px solid #7B2CBF; border-radius: 15px;">
-            <div class="modal-header text-white" style="background: linear-gradient(135deg, #7B2CBF 0%, #5A189A 100%); border-radius: 12px 12px 0 0;">
+        <div class="modal-content">
+            <div class="modal-header text-white">
                 <h5 class="modal-title" id="modalConfirmacionLabel">
                     <i class="bi bi-exclamation-triangle-fill"></i> Confirmación Requerida
                 </h5>
@@ -304,13 +304,13 @@
             </div>
             <div class="modal-body text-center p-4">
                 <div class="mb-3">
-                    <i class="bi bi-shield-check" style="font-size: 4rem; color: #7B2CBF;"></i>
+                    <i class="bi bi-shield-check" style="font-size: 4rem;"></i>
                 </div>
                 <h4 class="mb-3" id="mensajeConfirmacion">¿Está seguro de realizar esta operación?</h4>
                 <p class="text-muted" id="detalleConfirmacion">Esta acción no se puede deshacer.</p>
                 <div class="mt-4">
                     <div class="input-group input-group-lg">
-                        <span class="input-group-text" style="background: #7B2CBF; color: white;">
+                        <span class="input-group-text eps-modal-key">
                             <i class="bi bi-keyboard"></i>
                         </span>
                         <input type="text" class="form-control text-center fw-bold" id="confirmacionInput" 
