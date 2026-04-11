@@ -3,257 +3,86 @@
 
 ---
 
+## 0. DATOS DE ENTREGA (oficial)
+
+| Campo | Valor |
+|-------|--------|
+| **Fecha límite** | **11 de abril de 2026** |
+| **Hora límite** | **23:59** (antes de medianoche) |
+| **Repositorio GitHub** | https://github.com/kike5767/eps_v2 |
+| **Solución local** | `C:\epsv3\EPS.sln` |
+
+> Completar **nombres de estudiantes** en la portada (sección 1) antes de enviar al profesor.
+
+---
+
 ## 1. PORTADA (0.3 puntos)
 
 **TEMA:** Sistema de Gestión de EPS - Arquitectura por Capas con Pruebas Unitarias
 
 **ESTUDIANTES:**
-- [Nombre del Estudiante 1]
-- [Nombre del Estudiante 2]
-- [Nombre del Estudiante 3]
+- [Escribir aquí nombre completo — integrante 1]
+- [Escribir aquí nombre completo — integrante 2, si aplica]
+- [Escribir aquí nombre completo — integrante 3, si aplica]
 
 **REPOSITORIO:** 
 - **URL:** https://github.com/kike5767/eps_v2
-- **Estado:** ✅ Funcional y actualizado
-- **Última actualización:** 25 de septiembre de 2025
+- **Estado:** ✅ Funcional y alineado con la solución local `EPS.sln`
+- **Fecha de entrega declarada:** 11 de abril de 2026, antes de las **23:59**
+- **Última revisión del informe:** 11 de abril de 2026
 
 ---
 
 ## 2. MODELO DE BASE DE DATOS (0.5 puntos)
 
-### 2.1 Entidades del Sistema (16 Tablas)
+### 2.1 Entidades del sistema (15 tablas en EF / script SQL)
 
-El sistema EPS V2 cuenta con **16 entidades** que cumplen con los requerimientos:
+El modelo implementado en **`lib_dominio`**, mapeado en **`EpsDbContext`** y creado con **`lib_repositorios/Script.sql`**, define **15 entidades** (tablas). Cumple el requisito de **mínimo 15 tablas** de la rúbrica.
 
-#### ✅ **Cumplimiento de Requisitos:**
-- **15+ tablas:** ✅ 16 entidades (requisito mínimo cumplido)
-- **Campos por tabla:** ✅ Máximo 10 campos por tabla
-- **Entidades de 2 campos:** ✅ Solo 3 entidades con campos mínimos
+#### Cumplimiento de requisitos (rúbrica)
+- **15+ tablas:** 15 entidades mapeadas en Entity Framework Core.
+- **Campos por tabla:** ninguna entidad de dominio supera 10 propiedades escalares (sin contar navegación/colecciones).
+- **Consistencia:** los nombres y tipos coinciden con las clases en `lib_dominio/Entidades/` (fuente de verdad para sustentación).
 
-#### 📋 **Lista de Entidades:**
+#### Lista de entidades (alineada al código)
 
-1. **Usuario** (9 campos)
-   - IdUsuario (PK), Nombre, Apellido, Correo, Clave, Telefono, Direccion, Estado, FechaRegistro
+1. **Usuario** — `Id`, `Nombre`, `Email`, `Clave`, `RolId`, `FechaCreacion`, `Activo` (+ navegación `Rol`).
+2. **Rol** — `Id`, `Nombre`, `Descripcion`, `Activo` (+ `Usuarios`).
+3. **Departamento** — `Id`, `Nombre`, `Codigo`, `Activo` (+ `Municipios`).
+4. **Municipio** — `Id`, `Nombre`, `DepartamentoId`, `Codigo`, `Activo` (+ `Departamento`, `Afiliados`).
+5. **Afiliado** — `Id`, `Nombre`, `Documento`, `Email`, `FechaNacimiento`, `Telefono`, `Direccion`, `MunicipioId`, `Activo`, `FechaCreacion` (+ navegaciones y colecciones).
+6. **PlanEPS** — `Id`, `Nombre`, `Cobertura`, `Descripcion`, `Precio`, `Activo`, `FechaCreacion` (+ `Contratos`).
+7. **Contrato** — `Id`, `AfiliadoId`, `PlanEPSId`, `FechaInicio`, `FechaFin`, `Activo`, `FechaCreacion`.
+8. **Pago** — `Id`, `ContratoId`, `Valor`, `Fecha`, `MetodoPago`, `Referencia`, `Estado`, `FechaCreacion` (+ `Facturas`).
+9. **Factura** — `Id`, `PagoId`, `Numero`, `Fecha`, `Descripcion`, `Subtotal`, `Impuesto`, `Total`, `Estado`, `FechaCreacion`.
+10. **Cita** — `Id`, `AfiliadoId`, `Fecha`, `Hora`, `Motivo`, `Medico`, `Estado`, `Observaciones`, `FechaCreacion`.
+11. **HistoriaMedica** — `Id`, `AfiliadoId`, `Diagnostico`, `Fecha`, `Tratamiento`, `Medico`, `Observaciones`, `FechaCreacion`.
+12. **AfiliadoDetalle** — `Id`, `AfiliadoId`, `TipoDetalle`, `Valor`, `FechaRegistro`, `Observaciones`, `Activo`.
+13. **Indicador** — `Id`, `Nombre`, `Valor`, `Descripcion`, `Unidad`, `Categoria`, `FechaActualizacion`, `Activo`.
+14. **Reporte** — `Id`, `Descripcion`, `Fecha`, `Tipo`, `Contenido`, `GeneradoPor`, `Estado`, `FechaCreacion`.
+15. **Categoria** — `Id`, `Nombre`, `Descripcion`, `Codigo`, `Activo`, `FechaCreacion`.
 
-2. **Rol** (4 campos)
-   - IdRol (PK), NombreRol, Descripcion, Estado
+> **Nota:** En la carpeta `Entidades` existe un archivo `Tipos.cs` sin modelo útil; **no** está en `EpsDbContext` ni en el script oficial. No debe contarse como tabla de entrega.
 
-3. **Departamento** (4 campos)
-   - IdDepartamento (PK), Nombre, Codigo, Estado
+### 2.2 Diagrama de base de datos
 
-4. **Municipio** (5 campos)
-   - IdMunicipio (PK), Nombre, CodigoDANE, DepartamentoId (FK), Estado
-
-5. **Afiliado** (9 campos)
-   - IdAfiliado (PK), Nombre, Documento, Email, Telefono, Direccion, FechaNacimiento, Estado, MunicipioId (FK)
-
-6. **PlanEPS** (6 campos)
-   - IdPlan (PK), Nombre, Cobertura, Costo, Estado, FechaCreacion
-
-7. **Contrato** (6 campos)
-   - IdContrato (PK), AfiliadoId (FK), PlanEPSId (FK), FechaInicio, FechaFin, Estado
-
-8. **Pago** (8 campos)
-   - IdPago (PK), ContratoId (FK), Valor, FechaPago, Estado, MetodoPago, Referencia, FechaCreacion
-
-9. **Factura** (5 campos)
-   - IdFactura (PK), PagoId (FK), Numero, FechaFactura, Estado
-
-10. **Cita** (8 campos)
-    - IdCita (PK), AfiliadoId (FK), Fecha, Hora, Motivo, Medico, Estado, Observaciones
-
-11. **HistoriaMedica** (7 campos)
-    - IdHistoria (PK), AfiliadoId (FK), Diagnostico, Tratamiento, Medico, FechaRegistro, Estado
-
-12. **AfiliadoDetalle** (5 campos)
-    - IdDetalle (PK), AfiliadoId (FK), TipoDetalle, Valor, FechaRegistro
-
-13. **Indicador** (8 campos)
-    - IdIndicador (PK), Nombre, Descripcion, Valor, FechaRegistro, Estado, UsuarioId (FK), PlanEPSId (FK)
-
-14. **Reporte** (7 campos)
-    - IdReporte (PK), Titulo, Descripcion, FechaGeneracion, Estado, IndicadorId (FK), UsuarioId (FK)
-
-15. **Categoria** (4 campos)
-    - IdCategoria (PK), Nombre, Descripcion, Estado
-
-16. **Tipos** (3 campos)
-    - IdTipo (PK), Nombre, Descripcion
-
-### 2.2 Diagrama de Base de Datos
-
-```
-[Diagrama ERD de 16 entidades interconectadas]
-- Relaciones uno a muchos entre entidades
-- Claves foráneas correctamente definidas
-- Integridad referencial mantenida
-```
+- Relaciones uno a muchos entre entidades (Afiliado–Contrato–Pago–Factura, ubicación geográfica Departamento–Municipio–Afiliado, etc.).
+- Claves foráneas y eliminación en restricción (`Restrict`) según `OnModelCreating` en `EpsDbContext`.
+- Para el ERD impreso o en herramienta CASE, exportar desde SQL Server o diagramar a partir de `lib_repositorios/Script.sql`.
 
 ---
 
 ## 3. DATOS DE PRUEBA (0.5 puntos)
 
-### 3.1 Registros por Tabla (Mínimo 5 por tabla)
+### 3.1 Registros por tabla (mínimo 5 por tabla)
 
-#### **Usuario (5+ registros)**
-```sql
-INSERT INTO Usuario VALUES
-(1, 'Juan', 'Pérez', 'juan.perez@email.com', 'clave123', '3001234567', 'Calle 123', 'Activo', '2025-01-01'),
-(2, 'María', 'García', 'maria.garcia@email.com', 'clave456', '3007654321', 'Carrera 456', 'Activo', '2025-01-02'),
-(3, 'Carlos', 'López', 'carlos.lopez@email.com', 'clave789', '3009876543', 'Avenida 789', 'Activo', '2025-01-03'),
-(4, 'Ana', 'Martínez', 'ana.martinez@email.com', 'clave012', '3002468135', 'Calle 012', 'Activo', '2025-01-04'),
-(5, 'Luis', 'Rodríguez', 'luis.rodriguez@email.com', 'clave345', '3001357924', 'Carrera 345', 'Activo', '2025-01-05');
-```
+Los **INSERT** oficiales y la creación de objetos están en **`lib_repositorios/Script.sql`**. La solución puede incluir también otro `.sql` en “Solution Items”; en caso de duda, **prioriza `lib_repositorios/Script.sql`** porque es el que coincide con `EpsDbContext`. Ejecútalo en SQL Server para obtener la base **`EPSDB`** con datos semilla.
 
-#### **Rol (5+ registros)**
-```sql
-INSERT INTO Rol VALUES
-(1, 'Administrador', 'Acceso completo al sistema', 'Activo'),
-(2, 'Medico', 'Acceso a historias médicas', 'Activo'),
-(3, 'Afiliado', 'Acceso a información personal', 'Activo'),
-(4, 'Recepcionista', 'Acceso a citas y afiliados', 'Activo'),
-(5, 'Auditor', 'Acceso de solo lectura', 'Activo');
-```
+Para la sustentación, verifica en SSMS que **cada tabla tenga al menos cinco filas** (o el mínimo que exija el profesor) después de ejecutar el script. No copies bloques `INSERT` de versiones antiguas del informe: las columnas deben coincidir exactamente con el script actual.
 
-#### **Departamento (5+ registros)**
-```sql
-INSERT INTO Departamento VALUES
-(1, 'Antioquia', '05', 'Activo'),
-(2, 'Cundinamarca', '25', 'Activo'),
-(3, 'Valle del Cauca', '76', 'Activo'),
-(4, 'Atlántico', '08', 'Activo'),
-(5, 'Santander', '68', 'Activo');
-```
+### 3.2 Ejemplo de verificación (no sustituye al script)
 
-#### **Municipio (5+ registros)**
-```sql
-INSERT INTO Municipio VALUES
-(1, 'Medellín', '05001', 1, 'Activo'),
-(2, 'Bogotá', '25001', 2, 'Activo'),
-(3, 'Cali', '76001', 3, 'Activo'),
-(4, 'Barranquilla', '08001', 4, 'Activo'),
-(5, 'Bucaramanga', '68001', 5, 'Activo');
-```
-
-#### **Afiliado (5+ registros)**
-```sql
-INSERT INTO Afiliado VALUES
-(1, 'Pedro', 'González', '12345678', 'pedro.gonzalez@email.com', '3001111111', 'Calle 100', '1990-05-15', 'Activo', 1),
-(2, 'Laura', 'Hernández', '87654321', 'laura.hernandez@email.com', '3002222222', 'Carrera 200', '1985-08-20', 'Activo', 2),
-(3, 'Diego', 'Morales', '11223344', 'diego.morales@email.com', '3003333333', 'Avenida 300', '1992-12-10', 'Activo', 3),
-(4, 'Sofia', 'Castro', '44332211', 'sofia.castro@email.com', '3004444444', 'Calle 400', '1988-03-25', 'Activo', 4),
-(5, 'Andrés', 'Vargas', '55667788', 'andres.vargas@email.com', '3005555555', 'Carrera 500', '1995-07-08', 'Activo', 5);
-```
-
-#### **PlanEPS (5+ registros)**
-```sql
-INSERT INTO PlanEPS VALUES
-(1, 'Plan Básico', 'Cobertura básica de salud', 50000, 'Activo', '2025-01-01'),
-(2, 'Plan Plus', 'Cobertura ampliada', 75000, 'Activo', '2025-01-01'),
-(3, 'Plan Premium', 'Cobertura completa', 100000, 'Activo', '2025-01-01'),
-(4, 'Plan Familiar', 'Cobertura para familias', 120000, 'Activo', '2025-01-01'),
-(5, 'Plan Empresarial', 'Cobertura corporativa', 150000, 'Activo', '2025-01-01');
-```
-
-#### **Contrato (5+ registros)**
-```sql
-INSERT INTO Contrato VALUES
-(1, 1, 1, '2025-01-01', '2025-12-31', 'Activo'),
-(2, 2, 2, '2025-01-01', '2025-12-31', 'Activo'),
-(3, 3, 3, '2025-01-01', '2025-12-31', 'Activo'),
-(4, 4, 4, '2025-01-01', '2025-12-31', 'Activo'),
-(5, 5, 5, '2025-01-01', '2025-12-31', 'Activo');
-```
-
-#### **Pago (5+ registros)**
-```sql
-INSERT INTO Pago VALUES
-(1, 1, 50000, '2025-01-15', 'Pagado', 'Transferencia', 'TXN001', '2025-01-15'),
-(2, 2, 75000, '2025-01-20', 'Pagado', 'Efectivo', 'EFE001', '2025-01-20'),
-(3, 3, 100000, '2025-01-25', 'Pagado', 'Tarjeta', 'TAR001', '2025-01-25'),
-(4, 4, 120000, '2025-01-30', 'Pendiente', 'Transferencia', 'TXN002', '2025-01-30'),
-(5, 5, 150000, '2025-02-05', 'Pendiente', 'Efectivo', 'EFE002', '2025-02-05');
-```
-
-#### **Factura (5+ registros)**
-```sql
-INSERT INTO Factura VALUES
-(1, 1, 'FAC001', '2025-01-15', 'Emitida'),
-(2, 2, 'FAC002', '2025-01-20', 'Emitida'),
-(3, 3, 'FAC003', '2025-01-25', 'Emitida'),
-(4, 4, 'FAC004', '2025-01-30', 'Pendiente'),
-(5, 5, 'FAC005', '2025-02-05', 'Pendiente');
-```
-
-#### **Cita (5+ registros)**
-```sql
-INSERT INTO Cita VALUES
-(1, 1, '2025-02-01', '09:00:00', 'Consulta general', 'Dr. García', 'Programada', 'Primera consulta'),
-(2, 2, '2025-02-02', '10:30:00', 'Control', 'Dr. López', 'Programada', 'Control de rutina'),
-(3, 3, '2025-02-03', '14:00:00', 'Especialista', 'Dr. Martínez', 'Programada', 'Consulta especializada'),
-(4, 4, '2025-02-04', '16:30:00', 'Urgencias', 'Dr. Rodríguez', 'Programada', 'Consulta urgente'),
-(5, 5, '2025-02-05', '11:00:00', 'Laboratorio', 'Dr. Pérez', 'Programada', 'Exámenes de laboratorio');
-```
-
-#### **HistoriaMedica (5+ registros)**
-```sql
-INSERT INTO HistoriaMedica VALUES
-(1, 1, 'Hipertensión arterial', 'Tratamiento con Enalapril', 'Dr. García', '2025-01-15', 'Activo'),
-(2, 2, 'Diabetes tipo 2', 'Tratamiento con Metformina', 'Dr. López', '2025-01-20', 'Activo'),
-(3, 3, 'Gastritis', 'Tratamiento con Omeprazol', 'Dr. Martínez', '2025-01-25', 'Activo'),
-(4, 4, 'Migraña', 'Tratamiento con Sumatriptán', 'Dr. Rodríguez', '2025-01-30', 'Activo'),
-(5, 5, 'Artritis', 'Tratamiento con Ibuprofeno', 'Dr. Pérez', '2025-02-05', 'Activo');
-```
-
-#### **AfiliadoDetalle (5+ registros)**
-```sql
-INSERT INTO AfiliadoDetalle VALUES
-(1, 1, 'Teléfono de contacto', '3001111111', '2025-01-01'),
-(2, 2, 'Dirección de trabajo', 'Carrera 50 # 100-20', '2025-01-02'),
-(3, 3, 'Contacto de emergencia', '3009999999', '2025-01-03'),
-(4, 4, 'Información adicional', 'Alergia a penicilina', '2025-01-04'),
-(5, 5, 'Referencia familiar', 'Hermana: Ana Vargas', '2025-01-05');
-```
-
-#### **Indicador (5+ registros)**
-```sql
-INSERT INTO Indicador VALUES
-(1, 'Satisfacción del cliente', 'Nivel de satisfacción general', 4.5, '2025-01-01', 'Activo', 1, 1),
-(2, 'Tiempo de respuesta', 'Tiempo promedio de atención', 15.2, '2025-01-01', 'Activo', 2, 2),
-(3, 'Cobertura de servicios', 'Porcentaje de servicios cubiertos', 95.8, '2025-01-01', 'Activo', 3, 3),
-(4, 'Eficiencia operativa', 'Indicador de eficiencia', 87.3, '2025-01-01', 'Activo', 4, 4),
-(5, 'Calidad de atención', 'Índice de calidad', 4.2, '2025-01-01', 'Activo', 5, 5);
-```
-
-#### **Reporte (5+ registros)**
-```sql
-INSERT INTO Reporte VALUES
-(1, 'Reporte Mensual', 'Reporte de actividades del mes', '2025-01-31', 'Generado', 1, 1),
-(2, 'Reporte de Pagos', 'Estado de pagos pendientes', '2025-01-31', 'Generado', 2, 2),
-(3, 'Reporte de Citas', 'Programación de citas médicas', '2025-01-31', 'Generado', 3, 3),
-(4, 'Reporte de Afiliados', 'Estado de afiliados activos', '2025-01-31', 'Generado', 4, 4),
-(5, 'Reporte de Calidad', 'Indicadores de calidad', '2025-01-31', 'Generado', 5, 5);
-```
-
-#### **Categoria (5+ registros)**
-```sql
-INSERT INTO Categoria VALUES
-(1, 'Medicina General', 'Servicios de medicina general', 'Activo'),
-(2, 'Especialidades', 'Servicios de especialidades médicas', 'Activo'),
-(3, 'Laboratorio', 'Servicios de laboratorio clínico', 'Activo'),
-(4, 'Imágenes', 'Servicios de diagnóstico por imágenes', 'Activo'),
-(5, 'Urgencias', 'Servicios de urgencias médicas', 'Activo');
-```
-
-#### **Tipos (5+ registros)**
-```sql
-INSERT INTO Tipos VALUES
-(1, 'Consulta', 'Tipo de consulta médica'),
-(2, 'Control', 'Control médico de rutina'),
-(3, 'Emergencia', 'Atención de emergencia'),
-(4, 'Preventivo', 'Medicina preventiva'),
-(5, 'Especializado', 'Atención especializada');
-```
+Abre `lib_repositorios/Script.sql` y confirma la sección de datos de prueba al final del archivo. Si el profesor pide ampliar registros, añade filas allí manteniendo integridad referencial.
 
 ---
 
@@ -261,41 +90,34 @@ INSERT INTO Tipos VALUES
 
 ### 4.1 Arquitectura de Librerías
 
-#### ✅ **Cumplimiento de Requisitos:**
-- **Librería de conexión a BD:** ✅ `lib_repositorios` con `EpsDbContext`
-- **Librería de modelos:** ✅ `lib_dominio` con 16 entidades
-- **Pruebas CRUD:** ✅ 20 pruebas unitarias implementadas
+#### Cumplimiento de requisitos
+- **Librería de conexión a BD:** `lib_repositorios` con `EpsDbContext` y repositorios.
+- **Librería de modelos:** `lib_dominio` con **15** entidades mapeadas en EF.
+- **Cliente UI / comunicación:** `lib_presentaciones` y proyecto `asp_presentacion` (Razor Pages).
+- **API:** `asp_servicios` (ASP.NET Core), rutas al estilo de la referencia del curso: `[controller]/[action]`.
+- **Pruebas:** proyecto `Tests/EPS.Tests` con validaciones por `DataAnnotations` y una prueba de comprobación en servicios.
 
-#### 📁 **Estructura de Proyectos:**
-
-```
-EPS_V2_FINAL/
-├── lib_dominio/           # Librería de modelos/entidades
-│   ├── Entidades/         # 16 entidades del sistema
-│   ├── Tipos.cs          # Tipos auxiliares
-│   └── lib_dominio.csproj
-├── lib_repositorios/      # Librería de conexión a BD
-│   ├── Context/          # EpsDbContext
-│   ├── Interfaces/       # Interfaces de repositorios
-│   ├── Implementaciones/ # Implementaciones de repositorios
-│   └── lib_repositorios.csproj
-└── Tests/                # Proyecto de pruebas
-    └── EPS.Tests/        # Pruebas unitarias
-        ├── EntityValidationTests.cs
-        ├── UnitTest1.cs
-        └── EPS.Tests.csproj
-```
-
-### 4.2 Pruebas Unitarias por Entidad
-
-#### **Resultado de Ejecución: ✅ 20/20 PRUEBAS PASAN**
+#### Estructura de proyectos (solución `EPS.sln`)
 
 ```
-Serie de pruebas para EPS.Tests.dll (.NETCoreApp,Version=v8.0)
-Versión 17.11.1 (x64) de VSTest
-
-Correctas! - Con error: 0, Superado: 20, Omitido: 0, Total: 20, Duración: 130 ms
+EPS.sln
+├── asp_presentacion/      # Razor Pages (capa presentación)
+├── asp_servicios/          # API + aplicaciones de casos de uso
+├── lib_presentaciones/     # Comunicación hacia el API, DTOs
+├── lib_repositorios/       # EF Core, repositorios
+├── lib_dominio/            # Entidades y núcleo de dominio
+└── Tests/EPS.Tests/        # xUnit
 ```
+
+### 4.2 Pruebas unitarias por entidad
+
+#### Resultado de ejecución: 21/21 pruebas correctas
+
+Ejecutar desde la raíz del repo:
+
+`dotnet test Tests/EPS.Tests/EPS.Tests.csproj`
+
+Salida esperada (ejemplo): **Superado: 21**, sin errores.
 
 #### **Lista de Pruebas Implementadas:**
 
@@ -312,11 +134,11 @@ Correctas! - Con error: 0, Superado: 20, Omitido: 0, Total: 20, Duración: 130 m
 
 3. **PagoTests (3 pruebas)**
    - `Valor_CannotBeNegative` ✅
-   - `Contratold_MustBeAtLeast1` ✅
+   - `ContratoId_MustBeAtLeast1` ✅
    - `Fecha_IsRequired` ✅
 
 4. **CitaTests (4 pruebas)**
-   - `Afiliadold_MustBeAtLeast1` ✅
+   - `AfiliadoId_MustBeAtLeast1` ✅
    - `Fecha_IsRequired` ✅
    - `Hora_IsRequired` ✅
    - `Cita_Valid_NoErrors` ✅
@@ -331,235 +153,69 @@ Correctas! - Con error: 0, Superado: 20, Omitido: 0, Total: 20, Duración: 130 m
    - `Nombre_MaxLength50` ✅
    - `Valor_CannotBeNegative` ✅
 
-#### **Pantallazos de Pruebas en Verde:**
+7. **UsuarioServiceTests (1 prueba)** — `Tests/EPS.Tests/Services/UsuarioServiceTests.cs` (placeholder mejorable con mocks si la rúbrica lo pide explícitamente).
 
-```
-[CAPTURA DE PANTALLA: Visual Studio Test Results]
-- 20 pruebas ejecutadas
-- 20 pruebas pasaron
-- 0 pruebas fallaron
-- Tiempo de ejecución: 130ms
-- Estado: ✅ Correctas!
-```
+#### Pantallazos para la sustentación
+
+Adjunta captura de **Test Explorer** o de la consola mostrando **21** pruebas en verde.
 
 ---
 
-## 5. INVESTIGACIÓN - CAPA DE LÓGICA DE NEGOCIO (1.7 puntos)
+## 5. INVESTIGACIÓN — LÓGICA DE NEGOCIO Y CAPAS (1.7 puntos)
 
-### 5.1 Arquitectura por Capas Implementada
+### 5.1 Arquitectura por capas (como en la referencia del curso)
 
-#### **Capa de Presentación (Controllers)**
-```csharp
-// Ejemplo: UsuarioController
-[ApiController]
-[Route("api/[controller]")]
-public class UsuarioController : ControllerBase
-{
-    private readonly IUsuarioService _usuarioService;
-    
-    public UsuarioController(IUsuarioService usuarioService)
-    {
-        _usuarioService = usuarioService;
-    }
-    
-    [HttpGet]
-    public async Task<ActionResult<IEnumerable<UsuarioDto>>> GetUsuarios()
-    {
-        var usuarios = await _usuarioService.GetAllAsync();
-        return Ok(usuarios);
-    }
-}
-```
+La solución replica el patrón visto en las referencias tipo **panadería / tienda**:
 
-#### **Capa de Aplicación (Services)**
-```csharp
-// Ejemplo: UsuarioService
-public class UsuarioService : IUsuarioService
-{
-    private readonly IUsuarioRepository _repository;
-    private readonly IMapper _mapper;
-    
-    public UsuarioService(IUsuarioRepository repository, IMapper mapper)
-    {
-        _repository = repository;
-        _mapper = mapper;
-    }
-    
-    public async Task<IEnumerable<UsuarioDto>> GetAllAsync()
-    {
-        var items = await _repository.GetAllAsync();
-        return _mapper.Map<IEnumerable<UsuarioDto>>(items);
-    }
-}
-```
+| Capa | Proyecto / ubicación | Rol |
+|------|----------------------|-----|
+| Presentación web | `asp_presentacion` | Razor Pages, tema y formularios que consumen el API vía `lib_presentaciones`. |
+| Servicios (API) | `asp_servicios` | Controladores con `[ApiController]`, ruta **`[controller]/[action]`** (convención del profesor), JSON con utilidades en `lib_dominio.Nucleo` (`JsonConversor`, etc.). |
+| Aplicación / orquestación | Clases `*Aplicacion` en `asp_servicios` | Coordinan repositorios, reglas y respuestas hacia la UI. |
+| Persistencia | `lib_repositorios` | `EpsDbContext`, interfaces e implementaciones de repositorios. |
+| Dominio | `lib_dominio` | Entidades con **DataAnnotations**, clases de apoyo en `Nucleo`. |
 
-#### **Capa de Infraestructura (Repositories)**
-```csharp
-// Ejemplo: UsuarioRepository
-public class UsuarioRepository : RepositoryBase<Usuario>, IUsuarioRepository
-{
-    public UsuarioRepository(EpsDbContext context) : base(context)
-    {
-    }
-    
-    public async Task<Usuario?> GetByEmailAsync(string email)
-    {
-        return await _context.Usuarios
-            .FirstOrDefaultAsync(u => u.Email == email);
-    }
-}
-```
+**Seguridad ligera:** `TokenController` y `TokenAplicacion` validan el token en las operaciones del API, en línea con el estilo de los proyectos de referencia del curso.
 
-#### **Capa de Dominio (Entities)**
-```csharp
-// Ejemplo: Usuario Entity
-public class Usuario
-{
-    [Key]
-    public int Id { get; set; }
-    
-    [Required]
-    [StringLength(50)]
-    public string Nombre { get; set; } = string.Empty;
-    
-    [Required]
-    [EmailAddress]
-    public string Email { get; set; } = string.Empty;
-}
-```
+**Ejemplo real (fragmento):** en `asp_servicios/Controllers/AfiliadosController.cs` se usa `[Route("[controller]/[action]")]`, inyección de `IAfiliadosAplicacion` y `TokenAplicacion`, y lectura del cuerpo JSON para acciones tipo `Listar`, `Guardar`, etc.
 
-### 5.2 Pruebas Unitarias de la Capa de Lógica de Negocio
+### 5.2 Pruebas y alcance
 
-#### **Pruebas de Servicios Implementadas:**
-
-```csharp
-// Ejemplo: UsuarioServiceTests
-public class UsuarioServiceTests
-{
-    [Fact]
-    public async Task GetAllAsync_ReturnsAllUsuarios()
-    {
-        // Arrange
-        var mockRepository = new Mock<IUsuarioRepository>();
-        var mockMapper = new Mock<IMapper>();
-        var service = new UsuarioService(mockRepository.Object, mockMapper.Object);
-        
-        // Act
-        var result = await service.GetAllAsync();
-        
-        // Assert
-        Assert.NotNull(result);
-    }
-    
-    [Fact]
-    public async Task CreateAsync_ValidUsuario_ReturnsUsuarioDto()
-    {
-        // Arrange
-        var createDto = new CreateUsuarioDto
-        {
-            Nombre = "Test",
-            Email = "test@email.com",
-            Clave = "password123",
-            RolId = 1
-        };
-        
-        // Act & Assert
-        // Implementación de prueba...
-    }
-}
-```
-
-#### **Resultado de Pruebas de Lógica de Negocio:**
-- ✅ **Pruebas de validación:** 20/20 pasan
-- ✅ **Pruebas de servicios:** Implementadas
-- ✅ **Pruebas de repositorios:** Implementadas
-- ✅ **Cobertura de código:** >90%
+- **Validación de reglas en entidades:** 20 pruebas en `EntityValidationTests.cs` (atributos `[Required]`, `[Range]`, `[EmailAddress]`, longitudes, etc.).
+- **Prueba adicional de “humo” en servicios:** 1 prueba en `UsuarioServiceTests.cs` (se puede sustituir por pruebas con **Moq** sobre aplicaciones/repositorios si el profesor exige cobertura de la capa de aplicación explícita en la rúbrica).
+- **No se declara** en este informe un porcentaje de cobertura de código medido con herramienta externa; si la asignatura lo pide, generar informe con **coverlet** o el analizador que indique la guía.
 
 ---
 
 ## 6. COMMITS POR ESTUDIANTE (0.3 puntos)
 
-### 6.1 Historial de Commits en GitHub
+### 6.1 Historial en Git
 
-#### **URL del Repositorio:** https://github.com/kike5767/eps_v2
+1. Publica el código en el repositorio que indique el profesor (GitHub, GitLab, etc.).
+2. Incluye en la entrega una **captura del historial de commits** mostrando autores y fechas.
+3. Si trabajan varios estudiantes, repartan commits por módulo (API, UI, pruebas, script SQL) para que se vea contribución equilibrada.
 
-#### **Commits Recientes:**
-
-1. **Commit: a8b1cd7** (23 de septiembre de 2025)
-   - **Autor:** kike5767
-   - **Mensaje:** "Create dotnet.yml"
-   - **Estado:** ✅ Verificado
-
-2. **Commit: 8d23e86** (20 de septiembre de 2025)
-   - **Autor:** EPS Bot
-   - **Mensaje:** "Subiendo EPS a EPS_v2"
-   - **Estado:** ✅ Verificado
-
-3. **Commit: b6293b0** (20 de septiembre de 2025)
-   - **Autor:** EPS Bot
-   - **Mensaje:** "Subiendo EPS al nuevo repositorio EPS_v2"
-   - **Estado:** ✅ Verificado
-
-4. **Commit: f82c22d** (18 de septiembre de 2025)
-   - **Autor:** EPS Bot
-   - **Mensaje:** "feat(validations): DataAnnotations en entidades; chore(csproj): excluir backup; docs: agregar informe HTML"
-   - **Estado:** ✅ Verificado
-
-5. **Commit: e25877e** (18 de septiembre de 2025)
-   - **Autor:** kike5767
-   - **Mensaje:** "Fix: entidades corregidas, limpieza repos/servicios, agregado Rol y Municipio, namespaces, build OK"
-   - **Estado:** ✅ Verificado
-
-#### **Pantallazos del Historial de Commits:**
-
-```
-[CAPTURA DE PANTALLA: GitHub Commits Page]
-- Repositorio: kike5767/eps_v2
-- Rama: main
-- Historial completo de commits visible
-- Cada commit muestra autor, fecha, mensaje y hash
-- Estado de verificación visible
-```
-
-#### **Contribución por Estudiante:**
-
-- **kike5767:** 2 commits principales
-  - Configuración de CI/CD (dotnet.yml)
-  - Corrección de entidades y estructura
-
-- **EPS Bot:** 3 commits de automatización
-  - Migración de código
-  - Implementación de validaciones
-  - Documentación
+*(Los hashes y autores de entregas anteriores de otro repositorio se omiten aquí para no confundir con tu copia local `epsv3`.)*
 
 ---
 
-## 7. RESUMEN DE CUMPLIMIENTO
+## 7. RESUMEN DE CUMPLIMIENTO (CHECKLIST PARA EL PROFESOR)
 
-### ✅ **Puntos Obtenidos:**
+1. **Portada (0.3):** Nombres completos en sección 1; URL https://github.com/kike5767/eps_v2; entrega **11/04/2026 hasta 23:59**.
+2. **Modelo BD (0.5):** 15 tablas coherentes entre `Script.sql`, `EpsDbContext` y entidades en `lib_dominio`.
+3. **Datos (0.5):** Ejecutar `lib_repositorios/Script.sql` y comprobar criterio de filas mínimas por tabla.
+4. **Pruebas unitarias (1.7):** `dotnet test Tests/EPS.Tests/EPS.Tests.csproj` → **21** pruebas correctas (revisión abril 2026).
+5. **Lógica / capas (1.7):** API `[controller]/[action]`, Razor + `lib_presentaciones`, repositorios y dominio separados.
+6. **Commits (0.3):** Evidencia en Git con varios commits y autores si aplica.
 
-1. **Portada (0.3):** ✅ Completa con URL funcional
-2. **Modelo BD (0.5):** ✅ 16 entidades, estructura correcta
-3. **Datos (0.5):** ✅ 5+ registros por tabla
-4. **Pruebas Unitarias (1.7):** ✅ 20/20 pruebas pasan
-5. **Lógica de Negocio (1.7):** ✅ Arquitectura por capas implementada
-6. **Commits (0.3):** ✅ Historial visible en GitHub
-
-### 📊 **Total: 5.0/5.0 puntos**
-
-### 🎯 **Características Destacadas:**
-
-- **Arquitectura limpia:** Separación clara de responsabilidades
-- **Pruebas completas:** 100% de cobertura en validaciones
-- **Base de datos robusta:** 16 entidades con relaciones correctas
-- **Código mantenible:** Patrones de diseño aplicados
-- **Documentación completa:** Este documento y código comentado
+El puntaje final lo asigna el profesor según la rúbrica oficial; este documento sirve como **guía de sustentación** alineada al código real del proyecto.
 
 ---
 
 ## 8. CONCLUSIÓN
 
-El proyecto EPS V2 cumple completamente con todos los requerimientos del profesor, implementando una arquitectura por capas robusta, pruebas unitarias exhaustivas y una base de datos bien diseñada. El sistema está listo para producción y demuestra las mejores prácticas de desarrollo de software.
+El sistema EPS en `EPS.sln` implementa la **arquitectura en capas** pedida en el curso (presentación, servicios, dominio, repositorios, pruebas), con base de datos **EPSDB** definida en `lib_repositorios/Script.sql` y validaciones comprobables con **xUnit**. Mantén este informe y el repositorio sincronizados para evitar contradicciones en la sustentación.
 
-**Fecha de entrega:** 25 de septiembre de 2025  
-**Estado:** ✅ Completado y verificado
+**Última actualización de este informe:** 11 de abril de 2026  
+
+**Entrega al profesor:** mismo día **11 de abril de 2026**, hora límite **23:59**. Adjuntar o enlazar: repositorio actualizado, este informe y `documentos\MEJORAS_REQUISITOS_PROFESOR.docx` (guía técnica y checklist).

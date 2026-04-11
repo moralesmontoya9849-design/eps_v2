@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>EPS v3 — Mejoras y cumplimiento requisitos profesor</title>
+<style>
+body { font-family: Calibri, Arial, sans-serif; margin: 2cm; line-height: 1.35; }
+h1,h2,h3 { color: #2c1f6b; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #333; padding: 6px 8px; vertical-align: top; }
+th { background: #e8e0f5; }
+code, pre { font-family: Consolas, monospace; background: #f5f5f5; padding: 2px 4px; }
+pre { padding: 10px; overflow-x: auto; }
+.ok { color: #0a6; font-weight: bold; }
+.parcial { color: #a60; font-weight: bold; }
+.no { color: #c00; font-weight: bold; }
+ul.compact li { margin: 0.2em 0; }
+.caja-entrega {
+  border: 3px solid #b91c1c;
+  background: linear-gradient(180deg, #fef2f2 0%, #fff7ed 100%);
+  padding: 14px 18px;
+  margin: 0 0 1.25em 0;
+  border-radius: 8px;
+}
+.caja-entrega h2 { margin-top: 0; color: #991b1b; font-size: 1.15em; }
+.caja-entrega ul { margin: 0.5em 0 0 1.2em; }
+</style>
+</head>
+<body>
+
+<h1>EPS — Mejoras, archivos y cumplimiento de requisitos del profesor</h1>
+
+<div class="caja-entrega">
+<h2>Entrega al profesor — 11 de abril de 2026 · límite 23:59</h2>
+<p><strong>Antes de las 23:59 de hoy</strong> verifique y marque:</p>
+<ul>
+<li>Ejecutado <code>lib_repositorios\Script.sql</code> en LocalDB → base <strong>EPSDB</strong> creada sin errores.</li>
+<li><code>dotnet build C:\epsv3\EPS.sln</code> y <code>dotnet test Tests\EPS.Tests\EPS.Tests.csproj</code> en verde.</li>
+<li>API con Swagger operativa; probado al menos un GET en <code>CategoriasDaoRest</code>.</li>
+<li><code>secrets.json</code> en la raíz con <code>StringConexion</code> (copia de <code>secrets.example.json</code> si hace falta).</li>
+<li>Código y documentos subidos a GitHub (<code>git push</code> en su rama); informe <code>EPS_v2_Entrega_Unidad4_FINAL.md</code> con <strong>nombres</strong> ya escritos en la portada.</li>
+<li>Entregar este archivo en Word: <code>C:\epsv3\documentos\MEJORAS_REQUISITOS_PROFESOR.docx</code> junto con el informe MD/PDF si el profesor lo pide.</li>
+</ul>
+</div>
+
+<p><strong>Proyecto local:</strong> <code>C:\epsv3</code><br />
+<strong>Repositorio:</strong> <a href="https://github.com/kike5767/eps_v2">https://github.com/kike5767/eps_v2</a><br />
+<strong>Documento generado para entrega:</strong> 11 de abril de 2026 (incluye guía SQL, compilación, conexión, Git y árbol de commits)<br />
+<strong>Instancia SQL sugerida:</strong> <code>(localdb)\MSSQLLocalDB</code></p>
+
+<h2>1. Checklist de requisitos (revisión técnica)</h2>
+<table>
+<tr><th>Requisito</th><th>Estado</th><th>Evidencia en el código</th></tr>
+<tr>
+<td>Servicio web REST con GET, POST, PUT y DELETE (al menos un recurso)</td>
+<td class="ok">Cumple</td>
+<td><code>asp_servicios\Controllers\CategoriasDaoRestController.cs</code> — rutas <code>api/CategoriasDaoRest</code> (GET colección, GET por id, POST, PUT, DELETE).</td>
+</tr>
+<tr>
+<td>Arquitectura por capas (referencia de clase)</td>
+<td class="ok">Cumple</td>
+<td>Presentación: <code>asp_presentacion</code>; API: <code>asp_servicios</code>; comunicación: <code>lib_presentaciones</code>; persistencia: <code>lib_repositorios</code>; dominio: <code>lib_dominio</code>.</td>
+</tr>
+<tr>
+<td>Base de datos relacional</td>
+<td class="ok">Cumple</td>
+<td>SQL Server / LocalDB. Script: <code>lib_repositorios\Script.sql</code> (base <strong>EPSDB</strong>).</td>
+</tr>
+<tr>
+<td>Uso de SQL para consultas e inserciones (como en clase)</td>
+<td class="ok">Cumple (DAO)</td>
+<td><code>lib_repositorios\Dao\CategoriaSqlDao.cs</code> — sentencias <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> explícitas. El resto del proyecto sigue usando EF Core en repositorios existentes (complementario).</td>
+</tr>
+<tr>
+<td>Driver de BD y conexiones manuales</td>
+<td class="ok">Cumple (DAO)</td>
+<td><code>Microsoft.Data.SqlClient</code>; en <code>CategoriaSqlDao</code> se usa <code>SqlConnection</code> con <code>Open()</code> y cierre explícito en <code>finally</code> (patrón manual).</td>
+</tr>
+<tr>
+<td>Patrón DAO en persistencia</td>
+<td class="ok">Cumple</td>
+<td>Interfaz <code>ICategoriaDao</code> e implementación <code>CategoriaSqlDao</code> en <code>lib_repositorios</code>.</td>
+</tr>
+<tr>
+<td>Swagger + documentación del API</td>
+<td class="ok">Cumple</td>
+<td><code>Startup.cs</code> — <code>AddSwaggerGen</code>, <code>UseSwagger</code>, <code>UseSwaggerUI</code>. URL típica al ejecutar API: <code>https://localhost:7111/swagger</code> o <code>http://localhost:5153/swagger</code>.</td>
+</tr>
+<tr>
+<td>Entrega en Git / GitHub (correo ITM)</td>
+<td class="parcial">Proceso</td>
+<td>Debes configurar <code>git config user.email</code> con correo institucional, hacer <code>git pull</code> desde el remoto, commits recientes en este semestre y <code>git push</code>. Ver sección 5.</td>
+</tr>
+<tr>
+<td>Commits por integrante y ramas por implementación</td>
+<td class="parcial">Organización</td>
+<td>No es automático en el código: cada integrante debe trabajar en su rama (<code>feature/nombre</code>) y fusionar a <code>main</code>. Ver sección 5.</td>
+</tr>
+</table>
+
+<h2>2. Archivos agregados (rutas absolutas)</h2>
+<ul class="compact">
+<li><code>C:\epsv3\lib_repositorios\Interfaces\ICategoriaDao.cs</code></li>
+<li><code>C:\epsv3\lib_repositorios\Dao\CategoriaSqlDao.cs</code></li>
+<li><code>C:\epsv3\asp_servicios\Controllers\CategoriasDaoRestController.cs</code></li>
+<li><code>C:\epsv3\secrets.example.json</code> (plantilla; puede versionarse)</li>
+<li><code>C:\epsv3\secrets.json</code> (creado localmente; está en <code>.gitignore</code> — copiar desde <code>secrets.example.json</code> en otros equipos)</li>
+<li><code>C:\epsv3\documentos\MEJORAS_REQUISITOS_PROFESOR.html</code> (fuente)</li>
+<li><code>C:\epsv3\documentos\MEJORAS_REQUISITOS_PROFESOR.docx</code> (Word generado a partir del HTML)</li>
+</ul>
+
+<h2>3. Archivos modificados (rutas absolutas)</h2>
+<ul class="compact">
+<li><code>C:\epsv3\lib_repositorios\lib_repositorios.csproj</code> — paquete <code>Microsoft.Data.SqlClient</code>.</li>
+<li><code>C:\epsv3\asp_servicios\Startup.cs</code> — Swagger, registro <code>ICategoriaDao</code>, orden del pipeline (sin <code>app.Run()</code> duplicado).</li>
+<li><code>C:\epsv3\asp_servicios\appsettings.json</code> y <code>C:\epsv3\asp_servicios\appsettings.Development.json</code> — <code>ConnectionStrings:EpsSql</code> para LocalDB y base EPSDB.</li>
+<li><code>C:\epsv3\appsettings.json</code> y <code>C:\epsv3\appsettings.Development.json</code> — cadena por defecto alineada a LocalDB / EPSDB.</li>
+<li><code>C:\epsv3\Tests\EPS.Tests\EntityValidationTests.cs</code> — pruebas <code>Usuario_Valid_NoErrors</code>, <code>Cita_Valid_NoErrors</code> (sesión anterior).</li>
+<li><code>C:\epsv3\documentos\EPS_v2_Entrega_Unidad4_FINAL.md</code> — alineado al modelo real (sesión anterior).</li>
+</ul>
+<p><strong>Eliminado:</strong> <code>C:\epsv3\Tests\EPS.Tests\UnitTest1.cs</code> (prueba vacía).</p>
+
+<h2>4. Crear la base de datos EPSDB en (localdb)\MSSQLLocalDB — paso a paso</h2>
+<ol>
+<li>Abrir <strong>SQL Server Management Studio (SSMS)</strong> o <strong>Azure Data Studio</strong>.</li>
+<li>Conectar al servidor: <code>(localdb)\MSSQLLocalDB</code> (Autenticación de Windows).</li>
+<li>Menú Archivo → Abrir → Archivo; seleccionar <code>C:\epsv3\lib_repositorios\Script.sql</code>.</li>
+<li>Ejecutar el script completo (F5). Debe crear la base <strong>EPSDB</strong>, tablas normalizadas, claves primarias/foráneas y datos semilla.</li>
+<li>Comprobar: en el explorador de objetos, expandir <code>EPSDB</code> → Tablas → debe existir <code>dbo.Categoria</code> y el resto de tablas del modelo.</li>
+<li>Verificar filas en <code>Categoria</code> (u otras) para pruebas del API.</li>
+</ol>
+<p><strong>Nota:</strong> El script elimina y recrea la base si ya existe (<code>DROP DATABASE EPSDB</code>). No ejecutarlo en producción sin revisión.</p>
+
+<h2>5. Conexión desde la aplicación</h2>
+<ul>
+<li><strong>API REST DAO + Swagger:</strong> usa <code>ConnectionStrings:EpsSql</code> en <code>asp_servicios\appsettings.json</code> (LocalDB, base EPSDB).</li>
+<li><strong>Controladores existentes (Afiliados, Token):</strong> leen <code>StringConexion</code> desde <code>C:\epsv3\secrets.json</code> (misma cadena LocalDB recomendada). Si falta el archivo, copiar <code>secrets.example.json</code> a <code>secrets.json</code> en la raíz de la solución.</li>
+</ul>
+<pre>dotnet run --project C:\epsv3\asp_servicios\asp_servicios.csproj
+Abrir navegador en: /swagger
+Probar: GET /api/CategoriasDaoRest, POST, PUT, DELETE</pre>
+
+<h2>6. Sincronización con GitHub y trabajo por ramas (requisito profesor)</h2>
+<ol>
+<li><code>cd C:\epsv3</code></li>
+<li><code>git remote -v</code> — confirmar <code>origin</code> apuntando a <code>https://github.com/kike5767/eps_v2.git</code> (o agregarlo con <code>git remote add origin ...</code>).</li>
+<li><code>git fetch origin</code> y <code>git pull origin main</code> (o la rama principal que usen).</li>
+<li>Cada integrante: <code>git checkout -b feature/mi-aporte</code>, commits con mensaje claro, <code>git push -u origin feature/mi-aporte</code>, luego Pull Request o merge.</li>
+<li>Configurar identidad ITM: <code>git config user.name "Nombre Apellido"</code> y <code>git config user.email "usuario@itm.edu.co"</code> (correo según indique la institución).</li>
+</ol>
+<p><strong>Sobre fechas de commits:</strong> Git registra la fecha real del commit. Lo correcto es <strong>hacer commits nuevos en este semestre</strong> con el trabajo actual; falsificar fechas no es recomendable académicamente. Puede usar un <code>CHANGELOG</code> o este documento como evidencia de revisión abril 2026.</p>
+
+<h2>7. Normalización</h2>
+<p>El script <code>Script.sql</code> define tablas separadas (departamento/municipio, afiliado, contrato, pago, factura, etc.), PK y FK con <code>ON DELETE NO ACTION</code> donde aplica, acorde a un esquema relacional en 3FN para el dominio EPS. Ajustes finos pueden pedirse según la rúbrica exacta del curso.</p>
+
+<h2>8. Cómo revisar y ejecutar el proyecto (paso a paso)</h2>
+
+<h3>8.1 Requisitos en su PC</h3>
+<ul class="compact">
+<li><strong>.NET 8 SDK</strong> — en terminal: <code>dotnet --version</code> (debe ser 8.x).</li>
+<li><strong>SQL Server</strong> — recomendado: <strong>LocalDB</strong> incluido con Visual Studio, o SQL Server Express. Instancia: <code>(localdb)\MSSQLLocalDB</code>.</li>
+<li><strong>Editor opcional:</strong> Visual Studio 2022 o VS Code + extensión C#.</li>
+</ul>
+
+<h3>8.2 Ubicación del script SQL para crear la base de datos</h3>
+<p><strong>Ruta absoluta del archivo principal:</strong></p>
+<pre>C:\epsv3\lib_repositorios\Script.sql</pre>
+<p>Este script crea la base <strong>EPSDB</strong>, tablas, relaciones y datos semilla. En SSMS o Azure Data Studio: conectar a <code>(localdb)\MSSQLLocalDB</code> → Abrir archivo → Ejecutar (F5). Si la base ya existe, el script la elimina y la vuelve a crear (no usar en producción sin revisar).</p>
+<p><strong>Copia en documentos (si existe):</strong> <code>C:\epsv3\documentos\SCRIPCORREGIDOULTIMO19092025.sql</code> — usar solo si su equipo acordó ese archivo; la referencia alineada con <code>EpsDbContext</code> es <code>lib_repositorios\Script.sql</code>.</p>
+
+<h3>8.3 Compilar toda la solución y comprobar que funciona</h3>
+<p>Abrir <strong>PowerShell</strong> o <strong>CMD</strong> y ejecutar en orden:</p>
+<pre>cd C:\epsv3
+dotnet restore EPS.sln
+dotnet build EPS.sln
+dotnet test Tests\EPS.Tests\EPS.Tests.csproj</pre>
+<p><strong>Éxito:</strong> build sin errores; tests “Superado: 21” (o el total actual). Si hay bloqueo por archivos en uso, cerrar Visual Studio u otras instancias de <code>dotnet run</code> y repetir <code>dotnet build</code>.</p>
+
+<h3>8.4 Ejecutar la API (Swagger + REST DAO)</h3>
+<pre>dotnet run --project C:\epsv3\asp_servicios\asp_servicios.csproj</pre>
+<p>Abrir el navegador en la URL que muestre la consola (p. ej. <code>https://localhost:7111/swagger</code>). Probar <strong>CategoriasDaoRest</strong> (GET/POST/PUT/DELETE). La API usa la cadena <code>ConnectionStrings:EpsSql</code> en <code>C:\epsv3\asp_servicios\appsettings.json</code> (debe apuntar a <strong>EPSDB</strong> en LocalDB).</p>
+
+<h3>8.5 Ejecutar la presentación web (Razor)</h3>
+<pre>dotnet run --project C:\epsv3\asp_presentacion\asp_presentacion.csproj</pre>
+<p>Abrir la URL indicada (p. ej. <code>https://localhost:7xxx</code>). Navegación: Inicio, Menú principal, Afiliados, Backup, etc.</p>
+
+<h3>8.6 Revisar y cambiar la conexión a la base de datos</h3>
+<table>
+<tr><th>Qué</th><th>Ruta del archivo</th><th>Clave JSON</th></tr>
+<tr><td>API REST + DAO (Categorías SQL)</td><td><code>C:\epsv3\asp_servicios\appsettings.json</code> y <code>appsettings.Development.json</code></td><td><code>ConnectionStrings:EpsSql</code></td></tr>
+<tr><td>Afiliados / Token (flujo con <code>secrets.json</code>)</td><td><code>C:\epsv3\secrets.json</code> (no se sube a Git; copiar desde <code>secrets.example.json</code>)</td><td><code>StringConexion</code></td></tr>
+<tr><td>Raíz (otros usos)</td><td><code>C:\epsv3\appsettings.json</code></td><td><code>ConnectionStrings:DefaultConnection</code></td></tr>
+</table>
+<p><strong>Ejemplo LocalDB (una sola línea):</strong></p>
+<pre>Server=(localdb)\MSSQLLocalDB;Database=EPSDB;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=true</pre>
+<p>Tras cambiar cadenas: guardar archivos, detener la API si estaba en ejecución y volver a <code>dotnet run</code>. Comprobar en Swagger un GET de categorías; si falla, revisar que <strong>EPSDB</strong> exista y que el script SQL se haya ejecutado sin errores.</p>
+
+<hr />
+
+<h2>9. Git: crear rama, commits detallados y subir a GitHub</h2>
+
+<h3>9.1 Configuración inicial (una vez por máquina o por repo)</h3>
+<pre>cd C:\epsv3
+git config user.name "Su Nombre Completo"
+git config user.email "su.correo@itm.edu.co"
+git remote -v</pre>
+<p>Si no hay <code>origin</code>: <code>git remote add origin https://github.com/kike5767/eps_v2.git</code></p>
+
+<h3>9.2 Actualizar desde GitHub y crear rama de trabajo</h3>
+<pre>git fetch origin
+git checkout main
+git pull origin main
+git checkout -b feature/mejoras-eps-2026-requisitos-profesor</pre>
+<p>(El nombre de la rama puede variar; use uno descriptivo para el profesor.)</p>
+
+<h3>9.3 Secuencia recomendada de commits (mensajes listos para copiar)</h3>
+<p>Orden lógico para que el historial sea claro. Ajuste rutas si usa <code>git add</code> por carpetas.</p>
+
+<table>
+<tr><th>#</th><th>Comando sugerido (después de <code>git add</code> de los archivos de la columna)</th><th>Archivos / ámbito</th></tr>
+<tr><td>1</td><td><code>git commit -m "feat(api): Swagger, DAO Categoria con ADO.NET y REST GET/POST/PUT/DELETE"</code></td><td><code>asp_servicios/Startup.cs</code>, <code>CategoriasDaoRestController.cs</code>, <code>lib_repositorios/Dao/CategoriaSqlDao.cs</code>, <code>ICategoriaDao.cs</code>, <code>lib_repositorios.csproj</code>, <code>asp_servicios/appsettings*.json</code></td></tr>
+<tr><td>2</td><td><code>git commit -m "feat(ui): tema EPS azul cielo/verde, tipografía Plus Jakarta Sans y animaciones accesibles"</code></td><td><code>asp_presentacion/wwwroot/css/site.css</code>, <code>Pages/Shared/_Layout.cshtml</code>, <code>_Layout.cshtml.css</code>, <code>Index.cshtml</code>, <code>MenuPrincipal.cshtml</code>, <code>Backup.cshtml</code>, <code>Logs.cshtml</code></td></tr>
+<tr><td>3</td><td><code>git commit -m "test: pruebas de validación Usuario_Valid_NoErrors y Cita_Valid_NoErrors"</code></td><td><code>Tests/EPS.Tests/EntityValidationTests.cs</code>, eliminación de <code>UnitTest1.cs</code> si aplica</td></tr>
+<tr><td>4</td><td><code>git commit -m "docs: informe de entrega alineado con modelo real (15 tablas, Script.sql)"</code></td><td><code>documentos/EPS_v2_Entrega_Unidad4_FINAL.md</code></td></tr>
+<tr><td>5</td><td><code>git commit -m "chore(config): LocalDB en appsettings raíz y plantilla secrets.example.json"</code></td><td><code>appsettings.json</code>, <code>appsettings.Development.json</code>, <code>secrets.example.json</code></td></tr>
+<tr><td>6</td><td><code>git commit -m "docs: guía requisitos profesor, ejecución, SQL, Git y árbol de archivos (HTML/DOCX)"</code></td><td><code>documentos/MEJORAS_REQUISITOS_PROFESOR.html</code>, <code>MEJORAS_REQUISITOS_PROFESOR.docx</code></td></tr>
+</table>
+
+<p><strong>Añadir archivos por commit (ejemplo commit 1):</strong></p>
+<pre>git add asp_servicios/Startup.cs asp_servicios/Controllers/CategoriasDaoRestController.cs
+git add lib_repositorios/Dao/CategoriaSqlDao.cs lib_repositorios/Interfaces/ICategoriaDao.cs lib_repositorios/lib_repositorios.csproj
+git add asp_servicios/appsettings.json asp_servicios/appsettings.Development.json
+git commit -m "feat(api): Swagger, DAO Categoria con ADO.NET y REST GET/POST/PUT/DELETE"</pre>
+
+<h3>9.4 Subir la rama y actualizar GitHub</h3>
+<pre>git push -u origin feature/mejoras-eps-2026-requisitos-profesor</pre>
+<p>En GitHub: crear <strong>Pull Request</strong> hacia <code>main</code>, revisar diff y fusionar cuando el equipo apruebe. Para entrega académica, el profesor puede pedir captura del historial de commits y de las ramas.</p>
+
+<hr />
+
+<h2>10. Árbol de archivos con mejora y commit sugerido</h2>
+<p>Comentario breve por archivo; el <strong>commit #</strong> corresponde a la tabla del apartado 9.3.</p>
+<pre style="font-size:11px;line-height:1.4;">
+C:\epsv3\
+├── EPS.sln                          [raíz solución — verificar build]
+├── appsettings.json                 [#5] Cadena DefaultConnection → LocalDB/EPSDB
+├── appsettings.Development.json     [#5]
+├── secrets.example.json             [#5] Plantilla StringConexion para copiar a secrets.json
+├── secrets.json                     [local/gitignore] Misma cadena; no versionar
+│
+├── asp_servicios\
+│   ├── Startup.cs                   [#1] Swagger, ICategoriaDao, pipeline HTTP
+│   ├── appsettings.json             [#1] ConnectionStrings:EpsSql
+│   ├── appsettings.Development.json [#1]
+│   └── Controllers\
+│       └── CategoriasDaoRestController.cs  [#1] REST CRUD sobre DAO
+│
+├── asp_presentacion\
+│   ├── wwwroot\css\site.css         [#2] Tema EPS refinado, motion, KPI, tablas
+│   └── Pages\
+│       ├── Shared\_Layout.cshtml    [#2] Fuentes, eps-main, footer
+│       ├── Shared\_Layout.cshtml.css [#2] Enlaces y footer
+│       ├── Index.cshtml             [#2] Módulos y hero sin morado legacy
+│       ├── MenuPrincipal.cshtml     [#2] Tarjetas eps-mp-*, modal, KPI
+│       ├── Backup.cshtml            [#2] Misma línea visual
+│       └── Logs.cshtml              [#2] Tablas con tema unificado
+│
+├── lib_repositorios\
+│   ├── Script.sql                   [BD] Crear EPSDB — commit separado opcional "chore(sql): script EPSDB"
+│   ├── lib_repositorios.csproj      [#1] Paquete Microsoft.Data.SqlClient
+│   ├── Dao\CategoriaSqlDao.cs       [#1] SQL explícito + conexión manual ADO.NET
+│   └── Interfaces\ICategoriaDao.cs  [#1] Contrato DAO
+│
+├── lib_dominio\, lib_presentaciones\, Tests\...
+│
+├── Tests\EPS.Tests\
+│   └── EntityValidationTests.cs     [#3] +Usuario_Valid_NoErrors, +Cita_Valid_NoErrors
+│
+└── documentos\
+    ├── EPS_v2_Entrega_Unidad4_FINAL.md   [#4] Informe alineado al código
+    ├── MEJORAS_REQUISITOS_PROFESOR.html  [#6] Este documento (origen Word)
+    └── MEJORAS_REQUISITOS_PROFESOR.docx  [#6] Versión Word para entrega
+</pre>
+
+<hr />
+
+<h2>11. Archivo Word (.docx)</h2>
+<ul class="compact">
+<li><strong>HTML fuente:</strong> <code>C:\epsv3\documentos\MEJORAS_REQUISITOS_PROFESOR.html</code> (incluye desde ahora las secciones 8–11).</li>
+<li><strong>Word generado:</strong> <code>C:\epsv3\documentos\MEJORAS_REQUISITOS_PROFESOR.docx</code> — regenerar abriendo el HTML en Word → Guardar como DOCX, o ejecutar el script de conversión si lo tiene automatizado.</li>
+</ul>
+
+<div class="caja-entrega" style="margin-top:1.5em;">
+<h2>Última comprobación (misma noche de entrega, antes de 23:59)</h2>
+<ol>
+<li>Portada del informe <code>EPS_v2_Entrega_Unidad4_FINAL.md</code> con nombres reales.</li>
+<li>Repositorio <strong>https://github.com/kike5767/eps_v2</strong> actualizado con los últimos cambios.</li>
+<li>Captura de pruebas en verde y/o de Swagger guardada para la sustentación.</li>
+<li>Enviar al profesor los archivos según indique la guía del curso (correo, aula virtual o drive).</li>
+</ol>
+</div>
+<p style="margin-top:1em;font-size:0.9em;color:#555;"><strong>Nota:</strong> La hora límite acordada es <strong>23:59 del 11 de abril de 2026</strong>. Priorice <code>git push</code> y la entrega de documentos antes de esa hora.</p>
+
+</body>
+</html>
