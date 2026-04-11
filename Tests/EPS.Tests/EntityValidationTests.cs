@@ -126,6 +126,20 @@ namespace EPS.Tests
             var res = ValidationHelper.Validate(m);
             Assert.Empty(res);
         }
+
+        [Fact]
+        public void Cita_Valid_NoErrors()
+        {
+            var m = new Cita
+            {
+                AfiliadoId = 1,
+                Fecha = DateTime.Today,
+                Hora = TimeSpan.FromHours(10),
+                Motivo = "Control"
+            };
+            var res = ValidationHelper.Validate(m);
+            Assert.Empty(res);
+        }
     }
 
     public class IndicadorTests
@@ -179,6 +193,20 @@ namespace EPS.Tests
             var m = new Usuario { Nombre = "A", Email = "a@b.com" };
             var res = ValidationHelper.Validate(m);
             Assert.NotEmpty(res);
+        }
+
+        [Fact]
+        public void Usuario_Valid_NoErrors()
+        {
+            var m = new Usuario
+            {
+                Nombre = "Ana",
+                Email = "ana@eps.com",
+                Clave = "clave123",
+                RolId = 1
+            };
+            var res = ValidationHelper.Validate(m);
+            Assert.Empty(res);
         }
     }
 }
