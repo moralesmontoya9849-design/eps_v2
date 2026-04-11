@@ -1,9 +1,11 @@
 // Clase de configuración e inicio de la aplicación API
-// Configura servicios, controladores, CORS y el pipeline de la aplicación
+// Configura servicios, controladores, CORS, Swagger y el pipeline de la aplicación
 using asp_servicios.Controllers;
+using lib_repositorios.Dao;
 using lib_repositorios.Implementaciones;
 using lib_repositorios.Interfaces;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
+using Microsoft.OpenApi.Models;
 
 namespace asp_servicios
 {
@@ -32,8 +34,20 @@ namespace asp_servicios
             // Agrega controladores de la API
             services.AddControllers();
             services.AddEndpointsApiExplorer();
-            // Swagger deshabilitado por ahora (se puede habilitar si se necesita)
-            //services.AddSwaggerGen();
+            services.AddSwaggerGen(c =>
+            {
+                c.SwaggerDoc("v1", new OpenApiInfo
+                {
+                    Title = "EPS — API (REST + capas + DAO SQL)",
+                    Version = "v1",
+                    Description = "Documentación del servicio web. Recurso REST completo: CategoriasDaoRestController (GET/POST/PUT/DELETE) con persistencia vía patrón DAO y sentencias SQL con ADO.NET (conexión manual)."
+                });
+            });
+
+            var cadenaEpsSql = builder.Configuration.GetConnectionString("EpsSql");
+            if (string.IsNullOrWhiteSpace(cadenaEpsSql))
+                throw new InvalidOperationException("Configure ConnectionStrings:EpsSql en asp_servicios/appsettings.json (por ejemplo LocalDB).");
+            services.AddScoped<ICategoriaDao>(_ => new CategoriaSqlDao(cadenaEpsSql));
 
             // Registro de repositorios e interfaces para inyección de dependencias
             services.AddScoped<IConexion, Conexion>();
@@ -48,7 +62,7 @@ namespace asp_servicios
             services.AddScoped<TokenController, TokenController>();
             
             // Configuración de CORS para permitir peticiones desde cualquier origen
-            services.AddCors(o => o.AddDefaultPolicy(b => b.AllowAnyOrigin()));
+            services.AddCors(o => o.AddDefaultPolicy(b => b.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader()));
         }
 
         // Configura el pipeline de la aplicación HTTP
@@ -56,30 +70,17 @@ namespace asp_servicios
         // env: entorno de ejecución (Development, Production, etc.)
         public void Configure(WebApplication app, IWebHostEnvironment env)
         {
-            // En desarrollo se puede habilitar Swagger
-            if (env.IsDevelopment())
+            app.UseSwagger();
+            app.UseSwaggerUI(o =>
             {
-                //app.UseSwagger();
-                //app.UseSwaggerUI();
-            }
-            
-            // Redirección HTTPS
+                o.SwaggerEndpoint("/swagger/v1/swagger.json", "EPS API v1");
+            });
+
             app.UseHttpsRedirection();
-            
-            // Autorización
-            app.UseAuthorization();
-            
-            // Mapeo de controladores
-            app.MapControllers();
-            
-            // CORS
-            app.UseCors();
-            
-            // Routing
             app.UseRouting();
-            
-            // Ejecuta la aplicación
-            app.Run();
+            app.UseCors();
+            app.UseAuthorization();
+            app.MapControllers();
         }
     }
 }
